@@ -39,6 +39,10 @@ public abstract class ProjectLoaderService {
         projectVersion.setName(projectProperty.getName());
         projectVersion.setDescription(projectProperty.getDescription());
         List<Project> projects = retrieveProject(projectProperty);
+        if (projects.isEmpty()) {
+            log.warn("No project versions found for '{}'", projectProperty.getName());
+            return Optional.empty();
+        }
         String defaultVersion = projectProperty.getDefaultVersion();
         projects.forEach(projectVersion::addProject);
 
